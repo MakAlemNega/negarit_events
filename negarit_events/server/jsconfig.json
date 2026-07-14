@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "baseUrl": ".",
+    "paths": {
+      "@config/*":     ["src/config/*"],
+      "@models/*":     ["src/models/*"],
+      "@routes/*":     ["src/routes/*"],
+      "@controllers/*":["src/controllers/*"],
+      "@middleware/*": ["src/middleware/*"],
+      "@services/*":   ["src/services/*"],
+      "@utils/*":      ["src/utils/*"],
+      "@validators/*": ["src/validators/*"]
+    },
+    "checkJs": true,
+    "strict": false,
+    "noUnusedLocals": false,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "logs"]
+}

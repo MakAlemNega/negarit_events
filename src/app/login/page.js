@@ -1,61 +1,75 @@
 "use client";
-import { Search } from "lucide-react";
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
-export default function Header() {
-  const { user, logout, isLoading } = useAuth();
+export default function LoginPage() {
+  const router = useRouter();
+  const { login } = useAuth();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!form.email || !form.password) {
+      setError("Enter both your email and password.");
+      return;
+    }
+    setError("");
+    setIsSubmitting(true);
+    try {
+      await login(form.email, form.password);
+      router.push("/");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-canvas/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 py-4">
-        <Link
-          href="/"
-          className="font-display text-2xl font-semibold tracking-tight text-text"
-        >
-          Evnt<span className="text-accent">.</span>
-        </Link>
+    <div className="mx-auto flex max-w-md flex-col justify-center px-6 py-20">
+      <h1 className="font-display text-3xl font-semibold text-text">Welcome back</h1>
+      <p className="mt-2 text-sm text-text-muted">Log in to book tickets and track your events.</p>
 
-        <div className="relative hidden flex-1 max-w-md sm:block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+      <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <div>
+          <label className="mb-1.5 block text-sm text-text-muted">Email</label>
           <input
-            type="text"
-            placeholder="Search events or venues..."
-            className="w-full rounded-full border border-border bg-surface py-2 pl-10 pr-4 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+            type="email" name="email" value={form.email} onChange={handleChange}
+            className="w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+            placeholder="you@example.com"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm text-text-muted">Password</label>
+          <input
+            type="password" name="password" value={form.password} onChange={handleChange}
+            className="w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+            placeholder="••••••••"
           />
         </div>
 
-        <nav className="ml-auto flex items-center gap-3">
-          {isLoading ? null : user ? (
-            <>
-              <span className="text-sm text-text-muted">
-                Hi, {user.name.split(" ")[0]}
-              </span>
-              <button
-                onClick={logout}
-                className="text-sm text-text-muted transition hover:text-text"
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="text-sm text-text-muted transition hover:text-text"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover"
-              >
-                Sign up
-              </Link>
-            </>
-          )}
-        </nav>
-      </div>
-    </header>
+        {error && <p className="text-sm text-red-400">{error}</p>}
+
+        <button
+          type="submit" disabled={isSubmitting}
+          className="w-full rounded-full bg-accent py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:opacity-60"
+        >
+          {isSubmitting ? "Logging in..." : "Log in"}
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-text-muted">
+        Don&apos;t have an account?{" "}
+        <Link href="/signup" className="font-medium text-accent hover:text-accent-hover">Sign up</Link>
+      </p>
+    </div>
   );
 }

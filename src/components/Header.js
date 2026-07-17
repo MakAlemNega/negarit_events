@@ -9,8 +9,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 py-4">
-        <Link href="/" className="font-display text-2xl font-semibold tracking-tight text-text">
-          Evnt<span className="text-accent">.</span>
+        <Link
+          href="/"
+          className="font-display text-2xl font-semibold tracking-tight text-text"
+        >
+          Negarit Events<span className="text-accent">.</span>
         </Link>
 
         <div className="relative hidden flex-1 max-w-md sm:block">
@@ -25,15 +28,28 @@ export default function Header() {
         <nav className="ml-auto flex items-center gap-3">
           {isLoading ? null : user ? (
             <>
-              <span className="text-sm text-text-muted">Hi, {user.name.split(" ")[0]}</span>
-              <button onClick={logout} className="text-sm text-text-muted transition hover:text-text">
+              <span className="text-sm text-text-muted">
+                Hi, {user.name.split(" ")[0]}
+              </span>
+              <button
+                onClick={logout}
+                className="text-sm text-text-muted transition hover:text-text"
+              >
                 Log out
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className="text-sm text-text-muted transition hover:text-text">Log in</Link>
-              <Link href="/signup" className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover">
+              <Link
+                href="/login"
+                className="text-sm text-text-muted transition hover:text-text"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover"
+              >
                 Sign up
               </Link>
             </>

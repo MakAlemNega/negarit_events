@@ -12,7 +12,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata = {
-  title: "Evnt. — Discover events worth showing up for",
+  title: "Negarit Events — Discover events worth showing up for",
   description: "A marketplace for event discovery and ticketing.",
 };
 

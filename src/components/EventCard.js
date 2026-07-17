@@ -1,3 +1,5 @@
+"use client";
+import Link from "next/link";
 import { Calendar, Clock, MapPin, Users, Star } from "lucide-react";
 
 const BADGE_STYLES = {
@@ -23,7 +25,10 @@ export default function EventCard({ event }) {
   const timeStr = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
 
   return (
-    <div className="group overflow-hidden rounded-xl border border-border bg-surface transition hover:border-accent/50">
+    <Link
+      href={`/events/${event._id}`}
+      className="group overflow-hidden rounded-xl border border-border bg-surface transition hover:border-accent/50"
+    >
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={event.coverImageUrl}
@@ -35,7 +40,10 @@ export default function EventCard({ event }) {
             {badge.label}
           </span>
         )}
-        <button className="absolute right-3 top-3 rounded-full bg-black/40 p-1.5 text-white backdrop-blur transition hover:bg-black/60">
+        <button
+          onClick={(e) => e.preventDefault()}
+          className="absolute right-3 top-3 rounded-full bg-black/40 p-1.5 text-white backdrop-blur transition hover:bg-black/60"
+        >
           <Star className="h-4 w-4" />
         </button>
       </div>
@@ -62,12 +70,15 @@ export default function EventCard({ event }) {
             <span className="text-sm font-semibold text-text">
               {tier.price === 0 ? "Free" : `$${tier.price}`}
             </span>
-            <button className="rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:bg-accent-hover">
+            <button
+              onClick={(e) => e.preventDefault()}
+              className="rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:bg-accent-hover"
+            >
               Book
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

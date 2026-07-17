@@ -16,7 +16,7 @@ export const metadata = {
   description: "A marketplace for event discovery and ticketing.",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, modal }) {
   return (
     <html
       lang="en"
@@ -26,6 +26,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <Header />
           <main className="flex-1">{children}</main>
+          {modal}
         </AuthProvider>
       </body>
     </html>

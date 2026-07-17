@@ -23,6 +23,17 @@ export async function getEvents({ category, search } = {}) {
   return res.json();
 }
 
+export async function getEventById(id) {
+  if (USE_MOCK) {
+    return mockEvents.find((e) => e._id === id) || null;
+  }
+
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/events/${id}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Failed to fetch event");
+  return res.json();
+}
+
 const USE_MOCK = true; // same flag as getEvents — flip once backend is ready
 const MOCK_USERS_KEY = "negarit_mock_users";
 

@@ -5,12 +5,16 @@ const CATEGORIES = [
   "Networking", "Comedy", "Film", "Wellness", "Dance", "Business",
 ];
 
-export default function CategoryTabs({ active = "All" }) {
+export default function CategoryTabs({ active = "All", search }) {
   return (
     <div className="flex gap-2 overflow-x-auto border-b border-border px-6 py-3 scrollbar-hide">
       {CATEGORIES.map((cat) => {
         const isActive = cat === active;
-        const href = cat === "All" ? "/" : `/?category=${encodeURIComponent(cat)}`;
+        const params = new URLSearchParams();
+        if (cat !== "All") params.set("category", cat);
+        if (search) params.set("search", search);
+        const qs = params.toString();
+        const href = qs ? `/?${qs}` : "/";
         return (
           <Link
             key={cat}

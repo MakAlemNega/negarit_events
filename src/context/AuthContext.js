@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-import { loginUser, registerUser } from "@/lib/api";
+import { loginUser, registerUser, getMe, toggleFavorite as toggleFavoriteApi } from "@/lib/api";
 
 const AuthContext = createContext(null);
 
@@ -15,15 +15,22 @@ export function AuthProvider({ children }) {
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
+      getMe(storedToken)
+        .then(({ user: freshUser }) => persistUser(freshUser))
+        .catch(() => logout());
     }
     setIsLoading(false);
   }, []);
 
+  function persistUser(nextUser) {
+    setUser(nextUser);
+    localStorage.setItem("negarit_user", JSON.stringify(nextUser));
+  }
+
   function persistSession(data) {
     setToken(data.token);
-    setUser(data.user);
+    persistUser(data.user);
     localStorage.setItem("negarit_token", data.token);
-    localStorage.setItem("negarit_user", JSON.stringify(data.user));
   }
 
   async function login(email, password) {
@@ -43,9 +50,20 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("negarit_user");
   }
 
+  async function toggleFavorite(eventId) {
+    if (!token) throw new Error("You must be logged in to save events");
+    const { favorited } = await toggleFavoriteApi(eventId, token);
+    const favorites = user?.favorites || [];
+    const nextFavorites = favorited
+      ? [...favorites, eventId]
+      : favorites.filter((id) => id !== eventId);
+    persistUser({ ...user, favorites: nextFavorites });
+    return favorited;
+  }
+
   return (
     <AuthContext.Provider
-      value={{ user, token, isLoading, login, register, logout }}
+      value={{ user, token, isLoading, login, register, logout, toggleFavorite }}
     >
       {children}
     </AuthContext.Provider>

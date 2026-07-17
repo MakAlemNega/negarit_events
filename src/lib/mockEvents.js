@@ -1,0 +1,98 @@
+export const mockEvents = [
+  {
+    _id: "evt1",
+    title: "Neon Pulse Music Festival",
+    category: "Music",
+    venue: { name: "Griffith Park, LA" },
+    eventDate: "2026-07-18T18:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600",
+    ticketTiers: [{ price: 45, remainingCapacity: 1240, totalCapacity: 1500 }],
+    computedBadge: "trending",
+    inviteOnly: false,
+  },
+  {
+    _id: "evt2",
+    title: "BuildFuture Tech Summit 2026",
+    category: "Tech",
+    venue: { name: "Moscone Center, SF" },
+    eventDate: "2026-07-22T09:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600",
+    ticketTiers: [{ price: 120, remainingCapacity: 3800, totalCapacity: 4000 }],
+    computedBadge: "selling_fast",
+    inviteOnly: false,
+  },
+  {
+    _id: "evt3",
+    title: "Night Market & Street Food Crawl",
+    category: "Food & Drink",
+    venue: { name: "Brooklyn Navy Yard, NY" },
+    eventDate: "2026-07-25T17:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600",
+    ticketTiers: [{ price: 0, remainingCapacity: 620, totalCapacity: 800 }],
+    computedBadge: null,
+    inviteOnly: false,
+  },
+  {
+    _id: "evt4",
+    title: "Abstract Futures — Group Show",
+    category: "Art",
+    venue: { name: "The Shed, New York" },
+    eventDate: "2026-08-01T11:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600",
+    ticketTiers: [{ price: 18, remainingCapacity: 390, totalCapacity: 450 }],
+    computedBadge: "popular",
+    inviteOnly: false,
+  },
+  {
+    _id: "evt5",
+    title: "City Night Relay 5K",
+    category: "Sports",
+    venue: { name: "Millennium Park, Chicago" },
+    eventDate: "2026-08-03T20:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600",
+    ticketTiers: [{ price: 30, remainingCapacity: 210, totalCapacity: 500 }],
+    computedBadge: "popular",
+    inviteOnly: false,
+  },
+  {
+    _id: "evt6",
+    title: "Founders' Circle Dinner",
+    category: "Networking",
+    venue: { name: "The Battery, San Francisco" },
+    eventDate: "2026-08-05T19:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600",
+    ticketTiers: [{ price: 200, remainingCapacity: 24, totalCapacity: 40 }],
+    computedBadge: null,
+    inviteOnly: true,
+  },
+  {
+    _id: "evt7",
+    title: "Late Night Stand-Up Showcase",
+    category: "Comedy",
+    venue: { name: "The Fillmore, San Francisco" },
+    eventDate: "2026-07-16T22:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=600",
+    ticketTiers: [{ price: 25, remainingCapacity: 88, totalCapacity: 200 }],
+    computedBadge: "tonight",
+    inviteOnly: false,
+  },
+  {
+    _id: "evt8",
+    title: "Midnight Warehouse Set",
+    category: "Music",
+    venue: { name: "Bushwick, Brooklyn" },
+    eventDate: "2026-07-19T23:00:00.000Z",
+    coverImageUrl:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600",
+    ticketTiers: [{ price: 35, remainingCapacity: 150, totalCapacity: 600 }],
+    computedBadge: "popular",
+    inviteOnly: false,
+  },
+];
